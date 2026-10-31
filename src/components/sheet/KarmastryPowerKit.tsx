@@ -1,7 +1,12 @@
-import {type PowerKit, PowerTiers} from "../../logic/save-data.ts";
+import {type KarmaStudy, type PowerKit, PowerTiers} from "../../logic/save-data.ts";
 import {db} from "../../logic/data-store.ts";
+import {karmaPowerStats} from "../../logic/karma-power-stats.ts";
+import {useState} from "react";
 
-export function KarmastryPowerKit(props: Readonly<{ powerKit: PowerKit & { characterID: string, tier: PowerTiers }, tier: PowerTiers, id: string }>) {
+export function KarmastryPowerKit(props: Readonly<{ powerKit: PowerKit & { characterID: string, tier: PowerTiers }, tier: PowerTiers, id: string, study: KarmaStudy }>) {
+    const karmaPowerStatsForTier = karmaPowerStats[props.study][props.tier];
+    const [chosenEffect, setChosenEffect] = useState(props.powerKit.effect)
+    console.log(karmaPowerStatsForTier)
     return <>
         <h5 className={'bold upper center-align'}><i>keyboard_arrow_down</i>Tier {props.tier}</h5>
         <table>
@@ -23,10 +28,18 @@ export function KarmastryPowerKit(props: Readonly<{ powerKit: PowerKit & { chara
                         <label>Attack Name</label>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{karmaPowerStatsForTier.attackCost}</td>
+                <td>{karmaPowerStatsForTier.attackDamage}</td>
+                <td>{karmaPowerStatsForTier.attackRange}</td>
+                <td>
+                    {(props.tier >= PowerTiers.ADVANCED1) &&
+                        <div className="field suffix border small">
+                            <select value={props.powerKit.effect} onChange={event => db.powers.update([props.id, props.tier], {effect: event.target.value})}>
+                                {karmaPowerStatsForTier.advancedEffectOptions?.map(value => <option>{value.name}</option>)}
+                            </select>
+                            <i>arrow_drop_down</i>
+                        </div>}
+                </td>
                 <td>
                     <div className="field border small label">
                         <input type="text" value={props.powerKit.attackDescription} onChange={event => db.powers.update([props.id, props.tier], {attackDescription: event.target.value})}/>
@@ -41,10 +54,10 @@ export function KarmastryPowerKit(props: Readonly<{ powerKit: PowerKit & { chara
                         <label>Defense Name</label>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{karmaPowerStatsForTier.defenseCost}</td>
+                <td></td>
+                <td></td>
+                <td>+{karmaPowerStatsForTier.defenseEffectModifier} to DEF on next turn.</td>
                 <td>
                     <div className="field border small label">
                         <input type="text" value={props.powerKit.defenseDescription} onChange={event => db.powers.update([props.id, props.tier], {defenseDescription: event.target.value})}/>
@@ -59,10 +72,10 @@ export function KarmastryPowerKit(props: Readonly<{ powerKit: PowerKit & { chara
                         <label>Combo Name</label>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{karmaPowerStatsForTier.comboCost}</td>
+                <td>{karmaPowerStatsForTier.comboDamage}</td>
+                <td>{karmaPowerStatsForTier.comboRange}</td>
+                <td>{props.powerKit.effect}</td>
                 <td>
                     <div className="field border small label">
                         <input type="text" value={props.powerKit.comboDescription} onChange={event => db.powers.update([props.id, props.tier], {comboDescription: event.target.value})}/>
@@ -77,10 +90,10 @@ export function KarmastryPowerKit(props: Readonly<{ powerKit: PowerKit & { chara
                         <label>Signature Name</label>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{karmaPowerStatsForTier.signatureCost}</td>
+                <td>{karmaPowerStatsForTier.signatureDamage}</td>
+                <td>{karmaPowerStatsForTier.signatureRange}</td>
+                <td>{props.powerKit.effect}</td>
                 <td>
                     <div className="field border small label">
                         <input type="text" value={props.powerKit.signatureDescription} onChange={event => db.powers.update([props.id, props.tier], {signatureDescription: event.target.value})}/>
@@ -95,10 +108,10 @@ export function KarmastryPowerKit(props: Readonly<{ powerKit: PowerKit & { chara
                         <label>Locomotion Name</label>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{karmaPowerStatsForTier.locomotionCost}</td>
+                <td></td>
+                <td></td>
+                <td>+{karmaPowerStatsForTier.locomotionModifier} MOV</td>
                 <td>
                     <div className="field border small label">
                         <input type="text" value={props.powerKit.locomotionDescription} onChange={event => db.powers.update([props.id, props.tier], {locomotionDescription: event.target.value})}/>

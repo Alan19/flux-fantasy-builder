@@ -1,11 +1,26 @@
 import {type PowerKit, PowerTiers, type SaveData} from "../../logic/save-data.ts";
 import {db} from "../../logic/data-store.ts";
-import {sample} from "lodash";
+import {karmaPowerStats} from "../../logic/karma-power-stats.ts";
+import {locomotionStats} from "../../logic/common-power-info.ts";
 
 export function ActiveKarmastryPowerKit(props: Readonly<{ saveData: SaveData & { id: string }, powerKit: (PowerKit & { characterID: string, tier: PowerTiers })[] }>) {
-    console.log(props.powerKit)
-    return <>
-        <h5 className={'bold upper center-align'}><i>keyboard_arrow_down</i>Karmastry Power Kit<i>keyboard_arrow_down</i></h5>
+    const powerStatsForStudy = karmaPowerStats[props.saveData.study];
+    const {selectedAttackTier, selectedComboTier, selectedDefenseTier, selectedLocomotionTier, selectedSignatureTier} = props.saveData;
+    const advanced1Effect = powerStatsForStudy[2].advancedEffectOptions?.find(value => value.name === props.powerKit[2].effect)
+    const advanced2Effect = powerStatsForStudy[3].advancedEffectOptions?.find(value => value.name === props.powerKit[3].effect)
+
+    function getEffectText(tier: PowerTiers) {
+        switch (tier) {
+            case PowerTiers.ADVANCED1:
+                return advanced1Effect?.name + ": " + advanced1Effect?.effect;
+            case PowerTiers.ADVANCED2:
+                return advanced2Effect?.name + ": " + advanced2Effect?.effect;
+            default:
+                return "";
+        }
+    }
+    return <div className={"border"}>
+        <h5 className={'bold upper center-align primary'}><i>keyboard_arrow_down</i>Karmastry Power Kit<i>keyboard_arrow_down</i></h5>
         <table>
             <thead>
             <tr>
@@ -27,10 +42,10 @@ export function ActiveKarmastryPowerKit(props: Readonly<{ saveData: SaveData & {
                         <i>arrow_drop_down</i>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{powerStatsForStudy[selectedAttackTier].attackCost}</td>
+                <td>{powerStatsForStudy[selectedAttackTier].attackDamage}</td>
+                <td>{powerStatsForStudy[selectedAttackTier].attackRange}</td>
+                <td>{getEffectText(selectedAttackTier)}</td>
                 <td>{props.powerKit[props.saveData.selectedAttackTier].attackDescription}</td>
             </tr>
             <tr>
@@ -42,10 +57,10 @@ export function ActiveKarmastryPowerKit(props: Readonly<{ saveData: SaveData & {
                         <i>arrow_drop_down</i>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{powerStatsForStudy[selectedDefenseTier].defenseCost}</td>
+                <td></td>
+                <td></td>
+                <td>+{powerStatsForStudy[selectedDefenseTier].defenseEffectModifier} to DEF on next turn.</td>
                 <td>{props.powerKit[props.saveData.selectedDefenseTier].defenseDescription}</td>
             </tr>
             <tr>
@@ -57,10 +72,10 @@ export function ActiveKarmastryPowerKit(props: Readonly<{ saveData: SaveData & {
                         <i>arrow_drop_down</i>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{powerStatsForStudy[selectedComboTier].comboCost}</td>
+                <td>{powerStatsForStudy[selectedComboTier].comboDamage}</td>
+                <td>{powerStatsForStudy[selectedComboTier].comboRange}</td>
+                <td>{getEffectText(selectedComboTier)}</td>
                 <td>{props.powerKit[props.saveData.selectedComboTier].comboDescription}</td>
             </tr>
             <tr>
@@ -72,10 +87,10 @@ export function ActiveKarmastryPowerKit(props: Readonly<{ saveData: SaveData & {
                         <i>arrow_drop_down</i>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{powerStatsForStudy[selectedSignatureTier].signatureCost}</td>
+                <td>{powerStatsForStudy[selectedSignatureTier].signatureDamage}</td>
+                <td>{powerStatsForStudy[selectedSignatureTier].signatureRange}</td>
+                <td>{getEffectText(selectedSignatureTier)}</td>
                 <td>{props.powerKit[props.saveData.selectedSignatureTier].signatureDescription}</td>
             </tr>
             <tr>
@@ -87,13 +102,13 @@ export function ActiveKarmastryPowerKit(props: Readonly<{ saveData: SaveData & {
                         <i>arrow_drop_down</i>
                     </div>
                 </td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
-                <td>Cell</td>
+                <td>{locomotionStats[selectedLocomotionTier].locomotionCost}</td>
+                <td></td>
+                <td></td>
+                <td>+{locomotionStats[selectedLocomotionTier].locomotionModifier} MOV</td>
                 <td>{props.powerKit[props.saveData.selectedComboTier].comboDescription}</td>
             </tr>
             </tbody>
         </table>
-    </>
+    </div>
 }

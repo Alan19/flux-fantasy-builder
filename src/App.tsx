@@ -28,7 +28,7 @@ function App() {
         }
     }
 
-    return <div className={"top-margin"}>
+    return <div className={"top-margin fade"}>
         {/*<button onClick={event => createEntry()}>Add</button>*/}
         {character && powerKit && <CharacterSheet saveData={character} powerKit={powerKit}/>}
 

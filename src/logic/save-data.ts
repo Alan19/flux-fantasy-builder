@@ -62,7 +62,7 @@ export interface PowerKit {
     signatureDescription: string,
     locomotionName: string,
     locomotionDescription: string,
-    effect?: AdvancedEffects
+    effect?: string
 }
 
 type Skill = {}

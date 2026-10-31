@@ -7,23 +7,27 @@ import {RightColumn} from "./RightColumn.tsx";
 import {ActiveKarmastryPowerKit} from "./ActiveKarmastryPowerKit.tsx";
 import {KarmastryPowerKit} from "./KarmastryPowerKit.tsx";
 import {useEffect, useState} from "react";
+import ControlledInput from "../ui/ControlledInput.tsx";
+import {BlobImage} from "../ui/BlobImage.tsx";
+import blankCard from "../../assets/blank-card.png"
+import {ModeToggle} from "../ui/ModeToggle.tsx";
+import {BoundDBField} from "./BoundDBField.tsx";
+
 
 export function CharacterSheet(props: Readonly<{ saveData: SaveData & { id: string }, powerKit: (PowerKit & { characterID: string, tier: PowerTiers })[] }>) {
-    const [background, setBackground] = useState(props.saveData.background)
-
-    useEffect(() => {
-        db.characters.update(props.saveData.id, {background: background})
-    }, [background, props.saveData.id]);
-
     return <div className={"main responsive grid medium-space"}>
         <div className={'l3 s12'}>
             <ColoredLogo/>
             <div className={"bold upper"} style={{fontSize: "x-large"}}>Character Sheet</div>
         </div>
-        <div className="field label border l9 s12 large">
-            <input type="text" value={props.saveData.playerName} onChange={event => db.characters.update(props.saveData.id, {playerName: event.target.value})}/>
+        <div className="field label border l8 s11 large">
+            <BoundDBField updater={(newValue) => db.characters.update(props.saveData.id, {playerName: newValue})} initialValue={props.saveData.playerName} id={props.saveData.id}>
+                {([value, setValue]) => <input type="text" value={value} onChange={event => setValue(event.target.value)}/>}
+            </BoundDBField>
+            {/*<input type="text" value={props.saveData.playerName} onChange={event => db.characters.update(props.saveData.id, {playerName: event.target.value})}/>*/}
             <label>Player Name</label>
         </div>
+        <ModeToggle className={"s1"}/>
         <div className={"m3 s12"}>
             <LeftColumn saveData={props.saveData}/>
         </div>
@@ -34,11 +38,13 @@ export function CharacterSheet(props: Readonly<{ saveData: SaveData & { id: stri
             <RightColumn saveData={props.saveData}/>
         </div>
         <div className={"s12"}>
-            <ActiveKarmastryPowerKit saveData={props.saveData} powerKit={props.powerKit} />
+            <ActiveKarmastryPowerKit saveData={props.saveData} powerKit={props.powerKit}/>
         </div>
         <div className={"s12 l6"}>
             <div className="field label border extra">
-                <textarea value={background} onChange={event => setBackground(event.target.value)}></textarea>
+                <BoundDBField updater={newValue => db.characters.update(props.saveData.id, {background: newValue})} initialValue={props.saveData.background} id={props.saveData.id}>
+                    {([value, setValue]) => <textarea value={value} onChange={event => setValue(event.target.value)}/>}
+                </BoundDBField>
                 <label><i className={"middle"}>double_arrow</i>Background</label>
             </div>
         </div>
@@ -55,16 +61,62 @@ export function CharacterSheet(props: Readonly<{ saveData: SaveData & { id: stri
             </div>
         </div>
         <div className={"s12"}>
-            <KarmastryPowerKit powerKit={props.powerKit[0]} tier={PowerTiers.BASIC1} id={props.saveData.id} />
+            <KarmastryPowerKit powerKit={props.powerKit[0]} tier={PowerTiers.BASIC1} id={props.saveData.id} study={props.saveData.study}/>
         </div>
         <div className={"s12"}>
-            <KarmastryPowerKit powerKit={props.powerKit[1]} tier={PowerTiers.BASIC2} id={props.saveData.id} />
+            <KarmastryPowerKit powerKit={props.powerKit[1]} tier={PowerTiers.BASIC2} id={props.saveData.id} study={props.saveData.study}/>
         </div>
         <div className={"s12"}>
-            <KarmastryPowerKit powerKit={props.powerKit[2]} tier={PowerTiers.ADVANCED1} id={props.saveData.id} />
+            <KarmastryPowerKit powerKit={props.powerKit[2]} tier={PowerTiers.ADVANCED1} id={props.saveData.id} study={props.saveData.study}/>
         </div>
         <div className={"s12"}>
-            <KarmastryPowerKit powerKit={props.powerKit[3]} tier={PowerTiers.ADVANCED2} id={props.saveData.id} />
+            <KarmastryPowerKit powerKit={props.powerKit[3]} tier={PowerTiers.ADVANCED2} id={props.saveData.id} study={props.saveData.study}/>
+        </div>
+        <div className={"s12 l6"}>
+            <div className="field label border extra">
+                <ControlledInput dbField={"karmaConfiguration"} initialValue={props.saveData.karmaConfiguration} characterID={props.saveData.id}/>
+                <label className={"upper"}><i className={"middle"}>double_arrow</i>Torus, Special Weapon, or Sigil Configuration</label>
+            </div>
+        </div>
+        <div className={"s12 l6"}>
+            <div className="field label border extra">
+                <ControlledInput dbField={"items"} initialValue={props.saveData.items} characterID={props.saveData.id}/>
+                <label className={"upper"}><i className={"middle"}>double_arrow</i>Items</label>
+            </div>
+        </div>
+        <div className={"s12 l3"}>
+            <big className={"upper"}><i>double_arrow</i>Trading Cards in Use</big>
+            <div className={"grid"}>
+                <div className={"s6"}>
+                    <input type={"file"} style={{cursor: "pointer"}} onChange={event => db.characters.update(props.saveData.id, {tradingCard1: event.target.files?.[0]})}/>
+                    <TradingCardInUse imageProps={{className: "auto-width"}} blob={props.saveData.tradingCard1}/>
+                </div>
+                <div className={"s6"}>
+                    <input type={"file"} style={{cursor: "pointer"}} onChange={event => db.characters.update(props.saveData.id, {tradingCard2: event.target.files?.[0]})}/>
+                    <TradingCardInUse imageProps={{className: "auto-width"}} blob={props.saveData.tradingCard2}/>
+                </div>
+                <div className={"s6"}>
+                    <input type={"file"} style={{cursor: "pointer"}} onChange={event => db.characters.update(props.saveData.id, {tradingCard3: event.target.files?.[0]})}/>
+                    <TradingCardInUse imageProps={{className: "auto-width"}} blob={props.saveData.tradingCard3}/>
+                </div>
+                <div className={"s6"}>
+                    <input type={"file"} style={{cursor: "pointer"}} onChange={event => db.characters.update(props.saveData.id, {tradingCard4: event.target.files?.[0]})}/>
+                    <TradingCardInUse imageProps={{className: "auto-width"}} blob={props.saveData.tradingCard4}/>
+                </div>
+            </div>
+        </div>
+        <div className={"s12 l9"}>
+            <article>
+                <big><i>double_arrow</i>Skill Tree</big>
+            </article>
         </div>
     </div>
+}
+
+function TradingCardInUse(props: Readonly<{ blob?: Blob, imageProps: Exclude<React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement>, "src"> }>) {
+    if (props.blob) {
+        return <BlobImage blob={props.blob} imgProps={props.imageProps}/>
+    } else {
+        return <img src={blankCard} {...props.imageProps}/>
+    }
 }

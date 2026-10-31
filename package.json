@@ -13,12 +13,12 @@
     "@fontsource-variable/oxanium": "^5.2.8",
     "@react-buddy/ide-toolbox": "^2.5.0",
     "@types/lodash": "^4.17.24",
-    "beercss": "^4.0.21",
+    "beercss": "^5.0.3",
     "clsx": "^2.1.1",
     "dexie": "^4.4.3",
     "dexie-react-hooks": "^4.4.0",
     "lodash": "^4.18.1",
-    "material-dynamic-colors": "^1.1.4",
+    "material-dynamic-colors": "^1.2.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-indexed-db-hook": "^1.0.14",
@@ -28,6 +28,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.12.3",
+    "@types/papaparse": "^5.5.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
@@ -35,8 +36,9 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "papaparse": "^5.7.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
-    "vite": "^8.0.12"
+    "vite": "^8.3.5"
   }
 }

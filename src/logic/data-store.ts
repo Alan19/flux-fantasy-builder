@@ -13,7 +13,7 @@ db.version(1).stores({
 })
 
 export function createEntry() {
-    db.characters.add({
+    void db.characters.add({
         bonusAgility: 0, bonusAura: 0, bonusFunction: 0, bonusStamina: 0, bonusTechnique: 0, bonusWillpower: 0, currentHP: 0,
         baseAgility: 1, baseAura: 1, baseFunction: 1, baseStamina: 1, baseTechnique: 1, baseWillpower: 1,
         affiliation: Affiliation.NKA,
@@ -22,7 +22,7 @@ export function createEntry() {
         characterName: "",
         extraKarma: 0,
         flaws: [],
-        gearOfDestinyImageData: "",
+        gearOfDestinyImageData: new Blob(),
         gender: "",
         height: "",
         items: "",
@@ -35,7 +35,7 @@ export function createEntry() {
         nonKarmaPower: NonKarmaPower.A,
         payback: 0,
         playerName: "",
-        portraitImageData: "",
+        portraitImageData: new Blob(),
         positiveKAP: 0,
         powerTheme: "",
         selectedAttackTier: PowerTiers.BASIC1,
@@ -44,7 +44,10 @@ export function createEntry() {
         selectedLocomotionTier: PowerTiers.BASIC1,
         selectedSignatureTier: PowerTiers.BASIC1,
         study: SpecialAgentStudies.TINKER,
-        tradingCardsInUse: [undefined, undefined, undefined, undefined],
+        tradingCard1: new Blob(),
+        tradingCard2: new Blob(),
+        tradingCard3: new Blob(),
+        tradingCard4: new Blob(),
         traits: [],
         unlockedSkills: [],
         weight: ""
