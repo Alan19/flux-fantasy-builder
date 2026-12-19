@@ -6,21 +6,21 @@ import {MiddleColumn} from "./MiddleColumn.tsx";
 import {RightColumn} from "./RightColumn.tsx";
 import {ActiveKarmastryPowerKit} from "./ActiveKarmastryPowerKit.tsx";
 import {KarmastryPowerKit} from "./KarmastryPowerKit.tsx";
-import {useEffect, useState} from "react";
 import ControlledInput from "../ui/ControlledInput.tsx";
 import {BlobImage} from "../ui/BlobImage.tsx";
 import blankCard from "../../assets/blank-card.png"
 import {ModeToggle} from "../ui/ModeToggle.tsx";
 import {BoundDBField} from "./BoundDBField.tsx";
+import {CharacterSwitcher} from "../ui/CharacterSwitcher.tsx";
 
 
-export function CharacterSheet(props: Readonly<{ saveData: SaveData & { id: string }, powerKit: (PowerKit & { characterID: string, tier: PowerTiers })[] }>) {
+export function CharacterSheet(props: Readonly<{ currentCharacter: string, setCurrentCharacter: (characterID: string) => void, saveData: SaveData & { id: string }, powerKit: (PowerKit & { characterID: string, tier: PowerTiers })[] }>) {
     return <div className={"main responsive grid medium-space"}>
         <div className={'l3 s12'}>
             <ColoredLogo/>
             <div className={"bold upper"} style={{fontSize: "x-large"}}>Character Sheet</div>
         </div>
-        <div className="field label border l8 s11 large">
+        <div className="field label border l7 s10 large">
             <BoundDBField updater={(newValue) => db.characters.update(props.saveData.id, {playerName: newValue})} initialValue={props.saveData.playerName} id={props.saveData.id}>
                 {([value, setValue]) => <input type="text" value={value} onChange={event => setValue(event.target.value)}/>}
             </BoundDBField>
@@ -28,6 +28,7 @@ export function CharacterSheet(props: Readonly<{ saveData: SaveData & { id: stri
             <label>Player Name</label>
         </div>
         <ModeToggle className={"s1"}/>
+        <CharacterSwitcher characterImage={props.saveData.portraitImageData} currentCharacter={props.currentCharacter} setCurrentCharacter={props.setCurrentCharacter} />
         <div className={"m3 s12"}>
             <LeftColumn saveData={props.saveData}/>
         </div>
@@ -114,7 +115,7 @@ export function CharacterSheet(props: Readonly<{ saveData: SaveData & { id: stri
 }
 
 function TradingCardInUse(props: Readonly<{ blob?: Blob, imageProps: Exclude<React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement>, "src"> }>) {
-    if (props.blob) {
+    if (props.blob?.size) {
         return <BlobImage blob={props.blob} imgProps={props.imageProps}/>
     } else {
         return <img src={blankCard} {...props.imageProps}/>

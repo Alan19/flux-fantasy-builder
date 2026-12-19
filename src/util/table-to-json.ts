@@ -14,10 +14,10 @@ const combo = csv.find(row => row['Power Type'] === "Combo")
 const signature = csv.find(row => row['Power Type'] === "Signature")
 const locomotion = csv.find(row => row['Power Type'] === "Locomotion")
 const outputJSON: PowerDamageStats = {attackDamage: Number(attack.Damage), attackRange: attack.Range, comboDamage: Number(combo.Damage), comboRange: combo.Range, defenseEffectModifier: Number(defense.Effect.charAt(1)), signatureDamage: Number(signature.Damage), signatureRange: signature.Range}
-console.log(JSON.stringify(outputJSON))
+console.debug(JSON.stringify(outputJSON))
 
 const effects = Papa.parse(`name*effect
 Summon*Keep your weapon summoned for 1 turn and attack without using KP.
 Pushy*Automatically pass a push Quick Action after an attack.
 Sigil Control*After an attack, flip a coin. If tails, reduce PBP by 2.`, {header: true, delimiter: '*'})
-console.log(JSON.stringify(effects.data))
+console.debug(JSON.stringify(effects.data))

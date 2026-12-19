@@ -6,7 +6,7 @@ import {useState} from "react";
 export function KarmastryPowerKit(props: Readonly<{ powerKit: PowerKit & { characterID: string, tier: PowerTiers }, tier: PowerTiers, id: string, study: KarmaStudy }>) {
     const karmaPowerStatsForTier = karmaPowerStats[props.study][props.tier];
     const [chosenEffect, setChosenEffect] = useState(props.powerKit.effect)
-    console.log(karmaPowerStatsForTier)
+    console.debug(karmaPowerStatsForTier)
     return <>
         <h5 className={'bold upper center-align'}><i>keyboard_arrow_down</i>Tier {props.tier}</h5>
         <table>

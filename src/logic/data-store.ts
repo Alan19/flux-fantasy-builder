@@ -12,6 +12,10 @@ db.version(1).stores({
     powers: "[characterID+tier]"
 })
 
+if (await db.characters.count() === 0) {
+    createEntry();
+}
+
 export function createEntry() {
     void db.characters.add({
         bonusAgility: 0, bonusAura: 0, bonusFunction: 0, bonusStamina: 0, bonusTechnique: 0, bonusWillpower: 0, currentHP: 0,

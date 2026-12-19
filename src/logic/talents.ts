@@ -50,7 +50,7 @@ export function getEffectiveTalents(talentModifiers: Record<keyof TalentModifier
     talents.stamina += saveData.bonusStamina;
     talents.willpower += saveData.bonusWillpower;
     talents.technique += saveData.bonusTechnique;
-    console.log(talentModifiers)
+    console.debug(talentModifiers)
     return talents;
 }
 
